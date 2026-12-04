@@ -1,0 +1,10 @@
+{
+  "id": "sample-3",
+  "drink": "Espresso Martini",
+  "glass": "martini",
+  "liquid": ["#8A5A3C", "#4A2C1A", "#2B1910"],
+  "foam": "#D9B48A",
+  "garnish": [
+    {"type": "coffee_beans", "side": "centre"}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "099ef3bcf4c8f7dc69b8da91": {
+    "drink": "Pina Colada",
+    "file": "sprites/099ef3bcf4c8f7dc69b8da91.svg"
+  },
+  "4a3babe1510d875e29194473": {
+    "drink": "Berry fizz",
+    "file": "sprites/4a3babe1510d875e29194473.svg"
+  },
+  "829131ef2f16076902be6f64": {
+    "drink": "Xyz",
+    "file": "sprites/829131ef2f16076902be6f64.svg"
+  },
+  "sample-1": {
+    "drink": "Grapefruit Paloma",
+    "file": "sprites/sample-1.svg"
+  },
+  "sample-2": {
+    "drink": "Elderflower Gimlet",
+    "file": "sprites/sample-2.svg"
+  },
+  "sample-3": {
+    "drink": "Espresso Martini",
+    "file": "sprites/sample-3.svg"
+  }
+}

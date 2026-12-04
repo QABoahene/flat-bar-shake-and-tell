@@ -1,0 +1,9 @@
+{
+  "id": "sample-2",
+  "drink": "Elderflower Gimlet",
+  "glass": "coupe",
+  "liquid": ["#F3FBD8", "#DDEFA8", "#B9D46E"],
+  "garnish": [
+    {"type": "citrus_wheel", "side": "right", "color": "#B8E04A"}
+  ]
+}

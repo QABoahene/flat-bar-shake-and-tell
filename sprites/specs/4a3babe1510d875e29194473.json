@@ -1,0 +1,12 @@
+{
+  "id": "4a3babe1510d875e29194473",
+  "drink": "Berry fizz",
+  "glass": "old fashioned",
+  "liquid": ["#FF8FA3", "#D6336C", "#8E1C4A"],
+  "bubbles": true,
+  "ice": true,
+  "garnish": [
+    {"type": "berries", "side": "right", "color": "#5B1A6E"},
+    {"type": "mint", "side": "left"}
+  ]
+}

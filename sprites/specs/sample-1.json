@@ -1,0 +1,12 @@
+{
+  "id": "sample-1",
+  "drink": "Grapefruit Paloma",
+  "glass": "old fashioned",
+  "liquid": ["#FFC2B8", "#FF8F87", "#E8615F"],
+  "bubbles": true,
+  "ice": true,
+  "rim": "salt",
+  "garnish": [
+    {"type": "wedge", "side": "right", "color": "#FF8FA3"}
+  ]
+}

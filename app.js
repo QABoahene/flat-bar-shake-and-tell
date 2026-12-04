@@ -35,6 +35,7 @@ function toast(msg) {
 
 /* ---------- state ---------- */
 const S = {loaded: false, error: false, open: true, deadline: null, limit: 4, drinks: []};
+let sprites = {};                   // drink id -> {drink, file}, from sprites/manifest.json
 let mine = load('fb-mine');          // {id, token}: this browser's own drink
 let slide = 0, timer = null, step = 1, glass = null, saving = false, filled = false;
 
@@ -98,6 +99,14 @@ function renderHeader() {
 
 /* ---------- carousel ---------- */
 function glassSvg(g) { return '<svg aria-hidden="true"><use href="#' + GLASSES[g].sym + '"/></svg>'; }
+// The drink's own pixel picture, if one has been drawn for its current name. Otherwise the plain glass.
+function drinkArt(d) {
+  const s = sprites[d.id];
+  if (s && /^sprites\/[a-z0-9-]+\.svg$/.test(s.file) && normName(s.drink) === normName(d.drink)) {
+    return '<img class="sprite" src="' + s.file + '" width="96" height="96" alt="Pixel picture of ' + esc(d.drink) + '">';
+  }
+  return glassSvg(GLASSES[d.glass] ? d.glass : 'coupe');
+}
 function messageCard(title, text) {
   return '<div class="card"><div class="card-in empty"><h3>' + esc(title) + '</h3><p class="muted">' + esc(text) + '</p></div></div>';
 }
@@ -106,7 +115,7 @@ function drinkCard(d, i, n) {
   const mineCard = mine && d.id === mine.id;
   const mock = d.mocktail === 'other' ? (d.mocktailName || 'A different mocktail') : SAME;
   return '<div class="card" role="group" aria-label="Drink ' + (i + 1) + ' of ' + n + '"><div class="card-in" style="--c:' + g.c + '">' +
-    glassSvg(GLASSES[d.glass] ? d.glass : 'coupe') + '<h3>' + esc(d.drink) + '</h3>' +
+    drinkArt(d) + '<h3>' + esc(d.drink) + '</h3>' +
     '<p class="who">Shown by ' + esc(d.guest) + '</p><span class="glass-chip">' + g.name + '</span>' +
     '<ul class="facts"><li><b>Mocktail</b>' + esc(mock) + '</li><li><b>Snack</b>' + esc(d.snack) + '</li></ul>' +
     (mineCard && S.open ? '<button class="edit" type="button" data-edit>Edit my drink</button>' : '') + '</div></div>';
@@ -346,5 +355,9 @@ fill({});
 show(1);
 renderAll();
 refresh().then(autoplay);
+fetch('sprites/manifest.json', {cache: 'no-cache'}).then((r) => r.ok ? r.json() : {}).then((m) => {
+  sprites = m || {};
+  if (S.loaded) renderCarousel();
+}).catch(() => {});
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !saving) refresh(); });
 })();

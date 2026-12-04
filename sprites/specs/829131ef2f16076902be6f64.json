@@ -1,0 +1,11 @@
+{
+  "id": "829131ef2f16076902be6f64",
+  "drink": "Xyz",
+  "glass": "coupe",
+  "liquid": ["#C9B6FF", "#8C6CF0", "#5A3FC0"],
+  "bubbles": true,
+  "garnish": [
+    {"type": "sparkle", "side": "right"},
+    {"type": "citrus_wheel", "side": "left", "color": "#B8E04A"}
+  ]
+}

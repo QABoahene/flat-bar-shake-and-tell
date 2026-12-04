@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drink pictures: review</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<style>
+/* Review page for drink pictures. Shows every picture in sprites/manifest.json at card size and zoomed in. */
+body{margin:0;background:#1C0F1E;color:#FFF1DE;font:21px/1.35 'VT323',ui-monospace,monospace}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 60px}
+h1{font-weight:400;font-size:2.4rem;margin:0 0 6px;text-shadow:3px 3px 0 #FF4F6D}
+p{color:#C9B3C4;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+figure{margin:0;background:repeating-conic-gradient(rgba(0,0,0,.28) 0 25%,transparent 0 50%) 0 0/6px 6px,#2A1730;border:2px solid #4E2E57;border-radius:16px;padding:16px;text-align:center}
+figure img{width:192px;height:192px;image-rendering:pixelated}
+.small{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:8px;color:#C9B3C4;font-size:18px}
+.small img{width:96px;height:96px}
+figcaption{margin-top:8px;font-size:1.4rem}
+code{font-size:15px;color:#C9B3C4;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Drink pictures</h1>
+  <p>Every picture in the manifest, zoomed in and at card size (96px).</p>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+fetch('manifest.json', {cache: 'no-store'}).then((r) => r.json()).then((m) => {
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  document.getElementById('grid').innerHTML = Object.keys(m).map((id) => {
+    const src = '../' + m[id].file;
+    return '<figure><img src="' + src + '" alt=""><div class="small"><img src="' + src + '" alt="">card size</div>' +
+      '<figcaption>' + esc(m[id].drink) + '</figcaption><code>' + esc(id) + '</code></figure>';
+  }).join('');
+});
+</script>
+</body>
+</html>
