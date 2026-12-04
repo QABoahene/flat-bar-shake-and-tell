@@ -1,11 +1,11 @@
 {
   "id": "099ef3bcf4c8f7dc69b8da91",
-  "drink": "Pina Colada",
-  "glass": "coupe",
-  "liquid": ["#FFF6DA", "#F6E3A1", "#E0BF6A"],
-  "foam": "#FFF9EC",
+  "drink": "Mexican Tequila Martini",
+  "glass": "martini",
+  "liquid": ["#F3F7C4", "#E3EC8A", "#C9D45E"],
+  "rim": "salt",
   "garnish": [
-    {"type": "pineapple", "side": "right"},
-    {"type": "cherry", "side": "left"}
+    {"type": "wedge", "side": "right"},
+    {"type": "olive", "side": "left"}
   ]
 }
