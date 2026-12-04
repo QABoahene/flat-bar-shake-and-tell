@@ -71,5 +71,5 @@ There is no login. When a guest saves, their browser keeps a private key, and th
 
 - One drink name per menu. "Paloma" and "palomas" count as the same.
 - Each glass type fills up at `glass_limit`.
-- Spirits and liqueurs are saved as a 12.5ml pour.
+- Ingredients are names only, with no amounts.
 - No new drinks or edits after `deadline`.

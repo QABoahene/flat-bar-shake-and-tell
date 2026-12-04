@@ -69,10 +69,9 @@ input::placeholder{color:#8E7590}
 .field{margin-bottom:16px}
 .hint{font-size:18px;color:var(--muted);margin-top:6px}
 .err{color:var(--coupe);font-weight:700;font-size:18px;min-height:1.3em;margin-top:6px}
-.ing{display:grid;grid-template-columns:1fr 84px 36px;gap:6px;margin-bottom:8px}
+.ing{display:grid;grid-template-columns:1fr 44px;gap:6px;margin-bottom:8px}
 .ing input{padding:10px 12px}
 .ing .x{background:none;border:1px solid var(--line);border-radius:10px;color:var(--muted);cursor:pointer}
-.ing .fixed{display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:12px;background:var(--night-3);color:var(--of);font-weight:700}
 .small{background:none;border:1px dashed var(--line);color:var(--cream);border-radius:12px;padding:10px 14px;font:500 20px var(--f-body);cursor:pointer;width:100%}
 .choice{display:grid;gap:10px}
 .choice label{display:flex;gap:12px;align-items:flex-start;background:var(--night-3);border:2px solid transparent;border-radius:14px;padding:12px 14px;cursor:pointer}

@@ -9,8 +9,6 @@ const GLASSES = {
   'old fashioned': {name: 'Old fashioned', sym: 'g-of', c: 'var(--of)'},
   'martini': {name: 'Martini', sym: 'g-martini', c: 'var(--martini)'}
 };
-const SPIRITS = /\b(rum|gin|vodka|tequila|whisk|bourbon|mezcal|brandy|cognac|liqueur|triple sec|cointreau|vermouth|campari|aperol|amaretto|schnapps)/i;
-const POUR = '12.5ml';
 const SAME = 'Same drink, no alcohol';
 
 /* ---------- small helpers ---------- */
@@ -159,11 +157,15 @@ function counts(excludeId) {
   return n;
 }
 function renderGlasses() {
-  const n = counts(mine && mine.id);
+  // Count every saved drink, the viewer's own included, so the number matches the menu.
+  // A guest editing their drink can still keep their own glass when it is full.
+  const n = counts(null), own = myDrink();
   $('glasses').innerHTML = Object.keys(GLASSES).map((k) => {
-    const left = S.limit - n[k], full = left <= 0;
-    return '<button type="button" class="glass" style="--c:' + GLASSES[k].c + '" data-g="' + k + '" aria-pressed="' + (glass === k) + '"' + (full ? ' disabled' : '') + '>' +
-      glassSvg(k) + '<span class="nm">' + GLASSES[k].name + '</span><span class="left">' + (full ? 'Full' : left + ' left') + '</span></button>';
+    const left = Math.max(S.limit - n[k], 0);
+    const blocked = left === 0 && !(own && own.glass === k);
+    const label = own && own.glass === k ? 'Your glass · ' + left + ' left' : left ? left + ' left' : 'Full';
+    return '<button type="button" class="glass" style="--c:' + GLASSES[k].c + '" data-g="' + k + '" aria-pressed="' + (glass === k) + '"' + (blocked ? ' disabled' : '') + '>' +
+      glassSvg(k) + '<span class="nm">' + GLASSES[k].name + '</span><span class="left">' + label + '</span></button>';
   }).join('');
 }
 $('glasses').addEventListener('click', (e) => {
@@ -177,19 +179,12 @@ function ingRow(host, v) {
   v = v || {};
   const row = document.createElement('div'); row.className = 'ing';
   row.innerHTML = '<input type="text" list="ingList" maxlength="60" placeholder="Ingredient" aria-label="Ingredient">' +
-    '<input type="text" inputmode="decimal" maxlength="20" placeholder="25ml" aria-label="Amount">' +
     '<button type="button" class="x" aria-label="Remove ingredient">×</button>';
-  const [name, amt] = row.querySelectorAll('input');
-  name.value = v.name || ''; amt.value = v.amount || '';
-  function sync() {
-    const spirit = SPIRITS.test(name.value);
-    if (spirit && !amt.dataset.fixed) { amt.dataset.fixed = '1'; amt.value = POUR; amt.readOnly = true; amt.classList.add('fixed'); }
-    else if (!spirit && amt.dataset.fixed) { delete amt.dataset.fixed; amt.value = ''; amt.readOnly = false; amt.classList.remove('fixed'); }
-  }
-  name.addEventListener('input', sync); sync();
+  const name = row.querySelector('input');
+  name.value = v.name || '';
   row.querySelector('.x').addEventListener('click', () => {
     if (host.children.length > 1) row.remove();
-    else { name.value = ''; amt.value = ''; sync(); }
+    else name.value = '';
   });
   host.appendChild(row);
 }
@@ -200,8 +195,7 @@ function setIngs(host, list, min) {
 }
 function readIngs(host) {
   return Array.from(host.querySelectorAll('.ing')).map((r) => {
-    const i = r.querySelectorAll('input');
-    return {name: i[0].value.trim(), amount: i[1].value.trim()};
+    return {name: r.querySelector('input').value.trim()};
   }).filter((i) => i.name);
 }
 $('addIng').addEventListener('click', () => { if ($('ings').children.length < 14) ingRow($('ings')); });
@@ -254,7 +248,7 @@ function check(s) {
 }
 function renderReview() {
   const e = entry();
-  const list = (a) => a.map((i) => (i.amount ? i.amount + ' ' : '') + i.name).join(', ');
+  const list = (a) => a.map((i) => i.name).join(', ');
   const rows = [
     ['Glass', GLASSES[e.glass].name],
     ['Drink', e.drink + ' by ' + e.guest],

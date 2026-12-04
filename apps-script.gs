@@ -10,8 +10,6 @@ const DRINKS = "Drinks", SETTINGS = "Settings", TOKENS = "Tokens";
 const HEAD = ["id", "created", "updated", "guest", "drink", "glass", "ingredients",
   "mocktail", "mocktail_name", "mocktail_ingredients", "snack", "allergies"];
 const GLASSES = ["coupe", "old fashioned", "martini"];
-const SPIRITS = /\b(rum|gin|vodka|tequila|whisk|bourbon|mezcal|brandy|cognac|liqueur|triple sec|cointreau|vermouth|campari|aperol|amaretto|schnapps)/i;
-const SPIRIT_POUR = "12.5ml";
 const DEFAULTS = { glass_limit: 4, deadline: "2027-01-10T23:59:59Z" };
 
 /* ---------- web app ---------- */
@@ -152,23 +150,18 @@ function settings() {
 function ingredients(list) {
   if (!Array.isArray(list)) return [];
   return list.slice(0, 14).map((i) => {
-    const name = clean(i && i.name, 60).replace(/[;:]/g, " ").replace(/\s+/g, " ").trim();
-    let amount = clean(i && i.amount, 20).replace(/;/g, " ");
-    if (SPIRITS.test(name)) amount = SPIRIT_POUR;
-    return { name: name, amount: amount };
+    return { name: clean(i && i.name, 60).replace(/;/g, ",").replace(/\s+/g, " ").trim() };
   }).filter((i) => i.name);
 }
 
-// Readable in the sheet, for example "Gin: 12.5ml; Lime juice: 15ml; Mint leaves".
+// Readable in the sheet, for example "Gin; Lime juice; Mint leaves".
 function formatIngredients(list) {
-  return list.map((i) => i.amount ? i.name + ": " + i.amount : i.name).join("; ");
+  return list.map((i) => i.name).join("; ");
 }
 
 function parseIngredients(text) {
-  return String(text || "").split(";").map((p) => p.trim()).filter(Boolean).map((p) => {
-    const k = p.indexOf(": ");
-    return k < 0 ? { name: p, amount: "" } : { name: p.slice(0, k), amount: p.slice(k + 2) };
-  });
+  // Older rows were saved as "Gin: 12.5ml". Keep only the name.
+  return String(text || "").split(";").map((p) => p.trim().split(": ")[0].trim()).filter(Boolean).map((p) => ({ name: p }));
 }
 
 function normName(s) {
