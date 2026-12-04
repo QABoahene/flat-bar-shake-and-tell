@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Flat Bar: Shake & Tell</title>
+<meta name="description" content="Pick the drink you'll teach at The Flat Bar on 23 January.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-coupe" viewBox="0 0 64 64"><path d="M8 14h48c0 12-10 20-24 20S8 26 8 14Z" fill="currentColor" opacity=".35"/><path d="M8 14h48c0 12-10 20-24 20S8 26 8 14ZM32 34v18M20 54h24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="g-of" viewBox="0 0 64 64"><path d="M15 28h34l-2 22H17Z" fill="currentColor" opacity=".35"/><path d="M14 12h36l-3 40H17ZM15 28h34" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="24" y="32" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="g-martini" viewBox="0 0 64 64"><path d="M12 14h40L32 36Z" fill="currentColor" opacity=".35"/><path d="M8 10h48L32 36ZM32 36v16M20 54h24" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="40" cy="18" r="3" fill="currentColor"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header>
+    <p class="kicker">Sat 23 January · 5pm</p>
+    <h1>The Flat Bar<span>Shake &amp; Tell</span></h1>
+    <p class="deadline" id="deadline">Picks close Sunday 10 January</p>
+    <div class="stripes"></div>
+  </header>
+
+  <section aria-label="Drinks picked so far">
+    <h2 class="section-title">On the menu so far</h2>
+    <div class="carousel" id="carousel" aria-roledescription="carousel">
+      <div class="track" id="track" aria-live="polite"></div>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="counts" id="counts"></div>
+    <button class="cta" id="start" type="button" hidden>Pick your drink</button>
+  </section>
+
+  <section class="closed" id="closed" hidden>
+    <h2>Picks are closed</h2>
+    <p class="muted">The menu is set. See you on Saturday 23 January at 5pm.</p>
+  </section>
+
+  <section class="wizard" id="wizard" aria-label="Drink picker" hidden>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <div class="step" data-step="1">
+      <p class="step-label">Step 1 of 5</p>
+      <h2>Pick your glass</h2>
+      <div class="glasses" id="glasses"></div>
+      <p class="err" id="e1" role="alert"></p>
+    </div>
+
+    <div class="step" data-step="2" hidden>
+      <p class="step-label">Step 2 of 5</p>
+      <h2>Name your drink</h2>
+      <div class="field"><label class="f" for="who">Your name</label><input id="who" type="text" maxlength="40" autocomplete="given-name" placeholder="e.g. Sam"></div>
+      <div class="field"><label class="f" for="drink">Drink name</label><input id="drink" type="text" maxlength="60" placeholder="e.g. Paloma"></div>
+      <p class="err" id="e2" role="alert"></p>
+    </div>
+
+    <div class="step" data-step="3" hidden>
+      <p class="step-label">Step 3 of 5</p>
+      <h2>What goes in it?</h2>
+      <p class="hint" style="margin:-8px 0 14px">For one glass. Spirits are a 12.5ml pour.</p>
+      <div id="ings"></div>
+      <button class="small" id="addIng" type="button">+ Add ingredient</button>
+      <p class="err" id="e3" role="alert"></p>
+    </div>
+
+    <div class="step" data-step="4" hidden>
+      <p class="step-label">Step 4 of 5</p>
+      <h2>The alcohol-free option</h2>
+      <div class="choice">
+        <label><input type="radio" name="mock" value="same"><span><strong>Same drink, no alcohol</strong><small>Tell us the swap on the night.</small></span></label>
+        <label><input type="radio" name="mock" value="other"><span><strong>A different mocktail</strong><small>Give it a name and its ingredients.</small></span></label>
+      </div>
+      <div id="otherMock" hidden style="margin-top:16px">
+        <div class="field"><label class="f" for="mockName">Mocktail name</label><input id="mockName" type="text" maxlength="60" placeholder="e.g. Ginger Fizz"></div>
+        <p class="f" style="font-weight:700;margin:0 0 6px">Mocktail ingredients</p>
+        <div id="mockIngs"></div>
+        <button class="small" id="addMockIng" type="button">+ Add ingredient</button>
+      </div>
+      <p class="err" id="e4" role="alert"></p>
+    </div>
+
+    <div class="step" data-step="5" hidden>
+      <p class="step-label">Step 5 of 5</p>
+      <h2>Snacks and allergies</h2>
+      <div class="field"><label class="f" for="snack">Snack you'll bring</label><input id="snack" type="text" maxlength="60" placeholder="e.g. Plantain chips"><p class="hint">Shown on your card.</p></div>
+      <div class="field"><label class="f" for="allergy">Allergies <span class="lock">Only the host sees this</span></label><input id="allergy" type="text" maxlength="120" placeholder="Leave blank if none"></div>
+      <p class="err" id="e5" role="alert"></p>
+    </div>
+
+    <div class="step" data-step="6" hidden>
+      <p class="step-label">Last look</p>
+      <h2>Ready to pour?</h2>
+      <ul class="review" id="review"></ul>
+      <p class="err" id="e6" role="alert"></p>
+    </div>
+
+    <div class="nav">
+      <button class="btn" id="back" type="button">Back</button>
+      <button class="btn go" id="next" type="button">Next</button>
+    </div>
+  </section>
+</div>
+
+<datalist id="ingList">
+  <option value="White rum"><option value="Dark rum"><option value="Spiced rum"><option value="Gin"><option value="Vodka"><option value="Tequila"><option value="Mezcal"><option value="Whisky"><option value="Bourbon"><option value="Triple sec"><option value="Elderflower liqueur"><option value="Coffee liqueur"><option value="Sweet vermouth"><option value="Dry vermouth"><option value="Campari"><option value="Aperol">
+  <option value="Lime juice"><option value="Lemon juice"><option value="Orange juice"><option value="Pineapple juice"><option value="Grapefruit juice"><option value="Watermelon juice"><option value="Apple juice"><option value="Cranberry juice"><option value="Ginger juice"><option value="Cucumber juice">
+  <option value="Sugar syrup"><option value="Honey syrup"><option value="Agave syrup"><option value="Grenadine"><option value="Elderflower cordial"><option value="Soda water"><option value="Tonic"><option value="Ginger beer"><option value="Ginger ale"><option value="Lemonade"><option value="Espresso">
+  <option value="Mint leaves"><option value="Basil leaves"><option value="Lime wedge"><option value="Orange twist"><option value="Salt"><option value="Angostura bitters"><option value="Egg white"><option value="Ice">
+</datalist>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
