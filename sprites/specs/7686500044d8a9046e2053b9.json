@@ -1,0 +1,11 @@
+{
+  "id": "7686500044d8a9046e2053b9",
+  "drink": "Tommys Margs",
+  "glass": "old fashioned",
+  "liquid": ["#F4F7B8", "#E4EC7A", "#C5D14A"],
+  "ice": true,
+  "rim": "salt",
+  "garnish": [
+    {"type": "wedge", "side": "right", "color": "#8FD14F"}
+  ]
+}
