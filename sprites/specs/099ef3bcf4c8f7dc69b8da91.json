@@ -1,11 +1,12 @@
 {
   "id": "099ef3bcf4c8f7dc69b8da91",
-  "drink": "Mexican Tequila Martini",
-  "glass": "martini",
-  "liquid": ["#F3F7C4", "#E3EC8A", "#C9D45E"],
+  "drink": "Watermelon Margarita",
+  "glass": "old fashioned",
+  "liquid": ["#FFB3BC", "#FF6F7D", "#E0455A"],
+  "ice": true,
   "rim": "salt",
   "garnish": [
-    {"type": "wedge", "side": "right"},
-    {"type": "olive", "side": "left"}
+    {"type": "wedge", "side": "right", "color": "#FF5A6E"},
+    {"type": "mint", "side": "left"}
   ]
 }
