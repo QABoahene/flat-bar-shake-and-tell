@@ -1,11 +1,12 @@
 {
   "id": "829131ef2f16076902be6f64",
-  "drink": "Xyz",
-  "glass": "coupe",
-  "liquid": ["#C9B6FF", "#8C6CF0", "#5A3FC0"],
+  "drink": "Blue lagoon",
+  "glass": "old fashioned",
+  "liquid": ["#9BE8FF", "#2FB8F0", "#1587D6"],
   "bubbles": true,
+  "ice": true,
   "garnish": [
-    {"type": "sparkle", "side": "right"},
-    {"type": "citrus_wheel", "side": "left", "color": "#B8E04A"}
+    {"type": "citrus_wheel", "side": "right", "color": "#FFD84A"},
+    {"type": "cherry", "side": "left"}
   ]
 }
