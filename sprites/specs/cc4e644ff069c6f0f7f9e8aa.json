@@ -1,0 +1,11 @@
+{
+  "id": "cc4e644ff069c6f0f7f9e8aa",
+  "drink": "Rhythm (Tropical Sour)",
+  "glass": "coupe",
+  "liquid": ["#FFE9A0", "#FFC84A", "#F29A2E"],
+  "foam": "#FFF6DA",
+  "garnish": [
+    {"type": "pineapple", "side": "right"},
+    {"type": "cherry", "side": "left"}
+  ]
+}
