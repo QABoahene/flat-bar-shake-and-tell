@@ -1,12 +1,11 @@
 {
   "id": "4a3babe1510d875e29194473",
-  "drink": "Berry fizz",
+  "drink": "Mango Tango",
   "glass": "old fashioned",
-  "liquid": ["#FF8FA3", "#D6336C", "#8E1C4A"],
-  "bubbles": true,
+  "liquid": ["#FFE08A", "#FFB52E", "#F28A1B"],
   "ice": true,
   "garnish": [
-    {"type": "berries", "side": "right", "color": "#5B1A6E"},
+    {"type": "wedge", "side": "right", "color": "#FFB52E"},
     {"type": "mint", "side": "left"}
   ]
 }
